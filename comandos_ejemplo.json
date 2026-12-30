@@ -1,0 +1,115 @@
+{
+  "_descripcion": "Ejemplos de payloads JSON que el servidor WebSocket puede enviar al cliente impresora.py",
+  "ejemplos": {
+    "1_imprimir_pdf_desde_url": {
+      "accion": "imprimir",
+      "tipo": "pdf_url",
+      "impresora": "HP LaserJet Pro",
+      "copias": 1,
+      "url": "https://panel.mi-negocio-ejemplo.com/factura_pdf.php?id=1045",
+      "headers": {
+        "Authorization": "Bearer TU_TOKEN_OPCIONAL"
+      },
+      "opciones": {
+        "ajuste": "noscale",
+        "orientacion": "portrait",
+        "eliminar_temporal": true
+      }
+    },
+    "2_imprimir_ticket_pdf_fpdf_en_pos": {
+      "accion": "imprimir",
+      "tipo": "pdf_url",
+      "impresora": "POS-80",
+      "copias": 1,
+      "url": "https://panel.mi-negocio-ejemplo.com/ticket_pos.php?venta_id=502",
+      "opciones": {
+        "ajuste": "noscale",
+        "abrir_cajon": true
+      }
+    },
+    "3_imprimir_pos_escpos_bloques": {
+      "accion": "imprimir",
+      "tipo": "pos",
+      "impresora": "POS-80",
+      "ancho_papel": 80,
+      "copias": 1,
+      "cortar": true,
+      "abrir_cajon": true,
+      "bloques": [
+        {
+          "tipo": "texto",
+          "valor": "MI NEGOCIO EJEMPLO",
+          "alineacion": "centro",
+          "negrita": true,
+          "tamano": "doble"
+        },
+        {
+          "tipo": "texto",
+          "valor": "RUC: 1234567890001\nTel: 0999-999-999",
+          "alineacion": "centro"
+        },
+        {
+          "tipo": "linea",
+          "caracter": "-"
+        },
+        {
+          "tipo": "fila",
+          "izquierda": "2x Carro Control",
+          "derecha": "$25.00"
+        },
+        {
+          "tipo": "fila",
+          "izquierda": "1x Producto Ejemplo",
+          "derecha": "$12.50"
+        },
+        {
+          "tipo": "linea",
+          "caracter": "="
+        },
+        {
+          "tipo": "fila",
+          "izquierda": "TOTAL",
+          "derecha": "$37.50",
+          "negrita": true,
+          "tamano": "alto"
+        },
+        {
+          "tipo": "qr",
+          "valor": "https://panel.mi-negocio-ejemplo.com/consulta?doc=1045",
+          "tamano": 6
+        },
+        {
+          "tipo": "salto",
+          "lineas": 3
+        }
+      ]
+    },
+    "4_imprimir_pos_texto_simple": {
+      "accion": "imprimir",
+      "tipo": "pos_texto",
+      "impresora": "POS-80",
+      "contenido": "COMANDA #14\n------------------------\n1x Hamburguesa Especial\n2x Cola 500ml\n------------------------\nMesa: 4\n",
+      "cortar": true,
+      "abrir_cajon": false
+    },
+    "5_imprimir_normal_texto": {
+      "accion": "imprimir",
+      "tipo": "normal_texto",
+      "impresora": "HP LaserJet Pro",
+      "copias": 1,
+      "titulo": "Resumen de Caja",
+      "fuente": "Consolas",
+      "tamano_fuente": 10,
+      "contenido": "CIERRE DE CAJA\nFecha: 2026-12-29\nTotal efectivo: $250.00\nTotal tarjeta: $180.00"
+    },
+    "6_listar_impresoras": {
+      "accion": "listar_impresoras",
+      "request_id": "req-001"
+    },
+    "7_solo_notificacion": {
+      "accion": "notificacion",
+      "titulo": "Nuevo pedido",
+      "mensaje": "Llegó el pedido #1045 desde el panel web"
+    }
+  }
+}

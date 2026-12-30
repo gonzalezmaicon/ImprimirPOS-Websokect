@@ -1,0 +1,1 @@
+py -m PyInstaller --noconfirm --clean --onefile --noconsole --name impresora --icon=icon.png --add-data "icon.png;." --hidden-import=plyer.platforms.win.notification --hidden-import=pystray._win32 --collect-all pypdfium2 --collect-all pypdfium2_raw impresora.py

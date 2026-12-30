@@ -1,0 +1,14 @@
+{
+  "soket": "wss://ws.mi-servidor-ejemplo.com:2000",
+  "impresora_pos": "",
+  "impresora_normal": "",
+  "conexion": {
+    "type": "utf8",
+    "utf8Data": {
+      "type": "appwindows",
+      "app": "mi_app_ejemplo",
+      "data": "prueba de envio",
+      "id": "auto"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+websockets
+pystray
+pillow
+plyer
+setproctitle
+pywin32
+pyinstaller
+requests
+pypdfium2
